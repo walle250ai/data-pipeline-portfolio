@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+*.egg
+.env
+.venv/
+venv/
+
+# Large generated data — 用 DVC 管理
+data/ray_output/processed_5k.jsonl
+data/multimodal/packed/*.tar
+data/multimodal/images/
+
+# HuggingFace Arrow 二进制 (可重新生成)
+data/hf_dataset/*/data-*.arrow
+data/hf_dataset/*/dataset_info.json
+
+# 临时文件
+*.tmp
+*.log
+.DS_Store
+
+# DVC cache
+.dvc/cache/
+.dvc/tmp/

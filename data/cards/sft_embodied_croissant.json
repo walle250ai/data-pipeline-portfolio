@@ -1,0 +1,45 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/"
+  },
+  "@type": "cr:Dataset",
+  "name": "EmbodiedSFT",
+  "description": "基于具身智能评测集构建的指令微调数据，包含 CoT 推理链和多轮对话，支持 Alpaca/ShareGPT/ChatML/OpenAI 格式。注意：本数据集与评测集存在 N-gram 重叠，不可用于评测。",
+  "license": "cc-by-nc-4.0",
+  "inLanguage": "zh",
+  "dateCreated": "2026-04-18",
+  "cr:recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "name": "train",
+      "description": "具身智能 SFT 指令微调数据集 训练集",
+      "cr:field": [
+        {
+          "@type": "cr:Field",
+          "name": "id",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "name": "text",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "name": "label",
+          "dataType": "sc:Text"
+        }
+      ]
+    }
+  ],
+  "cr:statistics": {
+    "totalExamples": 249,
+    "features": [
+      "count",
+      "avg_output_len",
+      "categories",
+      "format"
+    ]
+  }
+}

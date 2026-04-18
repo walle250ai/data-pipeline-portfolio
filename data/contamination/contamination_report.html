@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>数据污染检测报告</title>
+<style>
+body{font-family:"PingFang SC",sans-serif;padding:24px;background:#f8f9fa;color:#333}
+h1{color:#2c3e50}.card{background:white;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{color:#34495e;border-left:4px solid #3498db;padding-left:10px;font-size:1.1em;margin:0 0 16px}
+table{border-collapse:collapse;width:100%}th{background:#2c3e50;color:white;padding:10px;text-align:left}
+td{padding:9px 10px;border-bottom:1px solid #eee}
+.ok{background:#d5f5e3}.warn{background:#fadbd8}
+</style></head><body>
+<h1>数据污染检测报告</h1>
+<p style="color:#888">生成时间: 2026-04-18 10:05</p>
+<div class="card"><h2>检测概览</h2>
+<table><tr><th>场景</th><th>评测集总量</th><th>状态</th><th>污染率</th><th>干净样本</th></tr>
+<tr>
+          <td>原始评测集 vs 训练集</td>
+          <td>15</td>
+          <td style="color:#e74c3c;font-weight:bold">⚠ 15 条污染</td>
+          <td>100.0%</td>
+          <td>0</td>
+        </tr><tr>
+          <td>增强评测集 vs 训练集</td>
+          <td>49</td>
+          <td style="color:#e74c3c;font-weight:bold">⚠ 49 条污染</td>
+          <td>100.0%</td>
+          <td>0</td>
+        </tr><tr>
+          <td>注入污染后检测</td>
+          <td>15</td>
+          <td style="color:#e74c3c;font-weight:bold">⚠ 15 条污染</td>
+          <td>100.0%</td>
+          <td>0</td>
+        </tr></table></div>
+<div class="card"><h2>检测方法说明</h2>
+<ul style="color:#555;line-height:2">
+<li><b>精确匹配</b>：MD5 哈希完全相同，100% 确定污染</li>
+<li><b>13-gram 重叠</b>：≥30% 的评测文本片段出现在训练集（业界标准阈值）</li>
+<li><b>MinHash 近似</b>：字级 3-gram MinHash 相似度 ≥50%，检测近似副本</li>
+</ul>
+<p style="color:#888;font-size:.85em">注：建议在 13-gram 重叠率 &lt; 10% 时认为评测集干净</p>
+</div></body></html>

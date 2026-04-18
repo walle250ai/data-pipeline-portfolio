@@ -1,0 +1,41 @@
+{
+  "input": "data/raw/carla_annotated.jsonl",
+  "run_at": "2026-04-17T18:57:27.304425",
+  "stages": {
+    "convert": {
+      "valid": 7,
+      "skipped": 1
+    },
+    "validate": {
+      "passed": 6,
+      "failed": 1,
+      "errors": [
+        {
+          "id": 8,
+          "type": "EMPTY_IMAGE_URL",
+          "detail": "image_url 为空"
+        }
+      ]
+    },
+    "dedup": {
+      "exact_removed": 1,
+      "approx_removed": 0,
+      "remaining": 6
+    },
+    "pii": {
+      "scanned": 6,
+      "flagged": 2,
+      "findings": 3
+    },
+    "safety": {
+      "safe": 6,
+      "low": 0,
+      "high": 0
+    }
+  },
+  "output": {
+    "jsonl": "data/qa_output/qa_output.jsonl",
+    "parquet": "data/qa_output/qa_output.parquet",
+    "final_records": 6
+  }
+}

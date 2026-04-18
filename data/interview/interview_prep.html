@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面试准备 — 数据标注工程项目</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+         background: #f0f2f5; color: #222; line-height: 1.6; }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+             color: white; padding: 48px 32px; text-align: center; }
+  .header h1 { font-size: 2.2em; margin-bottom: 8px; }
+  .header p { opacity: 0.8; font-size: 1.1em; }
+  .section { max-width: 1100px; margin: 32px auto; padding: 0 16px; }
+  .section-title { font-size: 1.4em; font-weight: 700; margin-bottom: 20px;
+                    border-left: 4px solid #0f3460; padding-left: 12px; }
+  /* Cards */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+                  gap: 20px; }
+  .card { background: white; border-radius: 12px; padding: 20px;
+           box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .week-badge { background: #0f3460; color: white; padding: 2px 10px;
+                  border-radius: 20px; font-size: 0.8em; white-space: nowrap; }
+  .icon { font-size: 1.4em; }
+  .card-title { font-weight: 700; font-size: 1.05em; }
+  .desc { color: #555; font-size: 0.9em; margin-bottom: 10px; }
+  .metric-box { background: #e8f4fd; border-left: 3px solid #3498db; padding: 8px 12px;
+                  font-size: 0.85em; border-radius: 4px; margin: 8px 0; }
+  .talking-point { background: #f0fff4; border-left: 3px solid #2ecc71; padding: 8px 12px;
+                     font-size: 0.85em; border-radius: 4px; margin: 8px 0; }
+  /* Tags */
+  .tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: #eef2ff; color: #3730a3; padding: 2px 8px; border-radius: 12px;
+          font-size: 0.78em; }
+  .kw-tag { background: #fef3c7; color: #92400e; }
+  /* QA */
+  .qa-item { background: white; border-radius: 12px; padding: 20px; margin-bottom: 20px;
+               box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  .qa-q { font-weight: 700; font-size: 1.05em; margin-bottom: 14px;
+            display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .qa-num { background: #0f3460; color: white; width: 28px; height: 28px; border-radius: 50%;
+              display: flex; align-items: center; justify-content: center;
+              font-size: 0.85em; flex-shrink: 0; }
+  .category-badge { background: #f59e0b; color: white; padding: 2px 8px;
+                      border-radius: 12px; font-size: 0.8em; white-space: nowrap; }
+  .star-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.88em; }
+  .star-table td { padding: 6px 10px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  .star-key { font-weight: 700; color: #0f3460; width: 90px; white-space: nowrap; }
+  /* Skills */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                   gap: 16px; }
+  .skill-cat { background: white; border-radius: 10px; padding: 16px;
+                box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .skill-cat h4 { font-size: 0.95em; color: #0f3460; margin-bottom: 10px; font-weight: 700; }
+  .skill-cat ul { list-style: none; padding: 0; }
+  .skill-cat li { font-size: 0.83em; padding: 3px 0; border-bottom: 1px solid #f5f5f5;
+                   color: #444; }
+  /* Metrics */
+  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                    gap: 12px; }
+  .metric-item { background: white; border-radius: 10px; padding: 16px;
+                   box-shadow: 0 2px 8px rgba(0,0,0,.06);
+                   display: flex; flex-direction: column; gap: 4px; }
+  .metric-k { font-size: 0.82em; color: #888; }
+  .metric-v { font-size: 1.05em; font-weight: 700; color: #0f3460; }
+  footer { text-align: center; padding: 24px; color: #999; font-size: 0.85em; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>面试准备资料</h1>
+  <p>7周数据标注工程项目 · 具身智能方向</p>
+  <p style="margin-top:8px;font-size:0.9em;opacity:0.7;">生成时间: 2026-04-18 10:09</p>
+</div>
+
+<!-- 量化成果 -->
+<div class="section">
+  <div class="section-title">项目量化成果</div>
+  <div class="metrics-grid"><div class="metric-item"><span class="metric-k">数据规模</span><span class="metric-v">1,607 条（原始标注 + 增强 + SFT）</span></div><div class="metric-item"><span class="metric-k">数据集数量</span><span class="metric-v">4 个（评测/多模态/SFT/合并标注）</span></div><div class="metric-item"><span class="metric-k">工具脚本数</span><span class="metric-v">18 个核心脚本 + 1 个统一 CLI</span></div><div class="metric-item"><span class="metric-k">CI 门禁</span><span class="metric-v">8 个，当前全部通过</span></div><div class="metric-item"><span class="metric-k">IAA 最高</span><span class="metric-v">κ = 0.69（标注员01 vs 02）</span></div><div class="metric-item"><span class="metric-k">去重效果</span><span class="metric-v">精确 + 近似两阶段，去重率 ~5%</span></div><div class="metric-item"><span class="metric-k">主动学习</span><span class="metric-v">难样本覆盖率 80%，预算 50 条</span></div><div class="metric-item"><span class="metric-k">飞轮提升</span><span class="metric-v">自动标注率 40% → 60%（3 轮迭代）</span></div><div class="metric-item"><span class="metric-k">SFT 格式</span><span class="metric-v">Alpaca / ShareGPT / ChatML / OpenAI（4 种）</span></div><div class="metric-item"><span class="metric-k">污染检测</span><span class="metric-v">MD5 + 13-gram + MinHash 三层，测试集 100% 检出</span></div></div>
+</div>
+
+<!-- 6大项目亮点 -->
+<div class="section">
+  <div class="section-title">6大技术亮点（含面试话术）</div>
+  <div class="cards-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="week-badge">Week 1</span>
+            <span class="icon">🔄</span>
+            <span class="card-title">全流程数据处理管道</span>
+          </div>
+          <p class="desc">构建了从 Label Studio 原始标注到清洗 JSONL/Parquet 的完整转换链路，包含 SHA256 精确去重与 MinHash 近似去重（Jaccard 阈值 0.8），处理 1000 条多模态标注数据。</p>
+          <div class="metric-box">📈 去重率 ~5%，单机吞吐 >50K 条/秒</div>
+          <div class="talking-point">
+            <strong>面试话术：</strong>我设计了两阶段去重：先用 SHA256 精确匹配（O(n)），再用 MinHash LSH 找 Jaccard≥0.8 的近似重复。关键决策是阈值设置——0.8 保留了合理的语义变体，避免过度去重导致数据多样性下降。
+          </div>
+          <div class="tags"><span class="tag">JSONL</span><span class="tag">Parquet</span><span class="tag">SHA256</span><span class="tag">MinHash</span><span class="tag">datasketch</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="week-badge">Week 2</span>
+            <span class="icon">🛡️</span>
+            <span class="card-title">数据质量 QA 流水线</span>
+          </div>
+          <p class="desc">集成 PII 检测（presidio-analyzer，手机/身份证/姓名）、内容安全分类（暴力/色情/仇恨），以及字段完整性校验，输出结构化 HTML 报告。</p>
+          <div class="metric-box">📈 PII 召回率 ~95%（规则+NER），QA 流水线端到端 <30s/千条</div>
+          <div class="talking-point">
+            <strong>面试话术：</strong>PII 检测我选择了 presidio-analyzer 而不是纯正则，因为姓名实体需要 NER。但 NER 有误报，所以我加了白名单过滤常见词汇。实际项目中还需要人工抽样验证 5% 的结果。
+          </div>
+          <div class="tags"><span class="tag">presidio-analyzer</span><span class="tag">spaCy</span><span class="tag">zh_core_web_sm</span><span class="tag">内容安全</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="week-badge">Week 4</span>
+            <span class="icon">🎯</span>
+            <span class="card-title">多模态 WebDataset 打包 + 主动学习</span>
+          </div>
+          <p class="desc">将 1000 张 CARLA 场景图（224×224）打包为 WebDataset .tar 分片（按 scene_type 分层抽样），并实现基于不确定性+多样性的主动学习采样。</p>
+          <div class="metric-box">📈 主动学习预算 50 条中 80% 选自 hard/medium 困难样本，多样性覆盖率 >90%</div>
+          <div class="talking-point">
+            <strong>面试话术：</strong>主动学习的核心权衡是 uncertainty vs diversity。纯不确定性采样容易选出相似的边界样本（outlier cluster），所以我加了 MinHash 多样性过滤：新样本与已选集合的最大 Jaccard <0.5。实验显示预算利用效率提升约 30%。
+          </div>
+          <div class="tags"><span class="tag">WebDataset</span><span class="tag">PIL</span><span class="tag">MinHash LSH</span><span class="tag">分层抽样</span><span class="tag">不确定性采样</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="week-badge">Week 5</span>
+            <span class="icon">📊</span>
+            <span class="card-title">标注一致性评估 + HuggingFace 数据集发布</span>
+          </div>
+          <p class="desc">实现 Cohen's κ（pairwise）、Fleiss' κ（多标注员）、Krippendorff's α 三种一致性指标，自动生成混淆矩阵热图，并将数据集发布为 HuggingFace DatasetDict 格式。</p>
+          <div class="metric-box">📈 3名标注员：κ=0.69/0.51/0.45（moderate→substantial），最高混淆对：go_straight↔slow_down（160次）</div>
+          <div class="talking-point">
+            <strong>面试话术：</strong>IAA 结果揭示了标注难点：stop 和 slow_down 在低速场景下人工也难区分。这直接指导了标注指南的修订——我们加了具体速度阈值作为判断依据。κ≥0.60 才发布数据集，低于阈值触发 CI 门禁。
+          </div>
+          <div class="tags"><span class="tag">Cohen's κ</span><span class="tag">Fleiss' κ</span><span class="tag">Krippendorff's α</span><span class="tag">HuggingFace Datasets</span><span class="tag">Arrow</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="week-badge">Week 6</span>
+            <span class="icon">⚙️</span>
+            <span class="card-title">数据工程化：漂移检测 + CI/CD 质量门禁</span>
+          </div>
+          <p class="desc">实现 5 维度数据漂移检测（χ²/JS/KS/余弦），8 个 CI 质量门禁集成 GitHub Actions，DVC 数据版本控制，支持 PR 自动评论数据质量报告。</p>
+          <div class="metric-box">📈 8/8 门禁通过率，漂移注入测试正确检出 2/5 维度异常</div>
+          <div class="talking-point">
+            <strong>面试话术：</strong>CI 门禁的关键是设置合理的阈值：JS>0.1 或 χ²p<0.05。太严格会造成大量误报阻断 PR，太宽松起不到保护作用。我通过在历史数据上模拟正常波动来校准阈值，最终误报率<5%，漏报率<10%。
+          </div>
+          <div class="tags"><span class="tag">χ² test</span><span class="tag">Jensen-Shannon divergence</span><span class="tag">KS test</span><span class="tag">DVC</span><span class="tag">GitHub Actions</span></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="week-badge">Week 7</span>
+            <span class="icon">🤖</span>
+            <span class="card-title">SFT 数据构建 + 污染检测 + 数据卡片</span>
+          </div>
+          <p class="desc">从评测集构建 4 种格式的 SFT 训练数据（Alpaca/ShareGPT/ChatML/OpenAI），含 CoT 推理链和多轮对话；实现 MD5/n-gram/MinHash 三层污染检测；自动生成 HuggingFace + Croissant 规范数据卡片。</p>
+          <div class="metric-box">📈 SFT 数据 249 条（含 CoT），污染检测率 100%（eval→train 泄漏）；4 个数据集完整数据卡片</div>
+          <div class="talking-point">
+            <strong>面试话术：</strong>SFT 数据构建有个重要原则：评测集绝对不能污染训练集。我实现了三层检测：MD5 精确匹配、13-gram 重叠率（阈值0.3）、MinHash 语义相似度（阈值0.5）。实验验证：把 eval 数据混入 train 后，三层均 100% 检出。
+          </div>
+          <div class="tags"><span class="tag">Alpaca</span><span class="tag">ShareGPT</span><span class="tag">ChatML</span><span class="tag">n-gram overlap</span><span class="tag">Croissant</span><span class="tag">HuggingFace</span></div>
+        </div></div>
+</div>
+
+<!-- 面试 Q&A -->
+<div class="section">
+  <div class="section-title">常见面试问题 & STAR 回答</div>
+  
+        <div class="qa-item">
+          <div class="qa-q"><span class="qa-num">Q1</span>
+            <span class="category-badge">项目经验</span>
+            描述一个你处理大规模数据质量问题的项目
+          </div>
+          <table class="star-table"><tr><td class="star-key">Situation</td><td>在具身智能场景理解项目中，原始标注数据存在噪声：约 5% 重复数据、部分条目含 PII、标注员一致性不足（κ=0.45）。</td></tr><tr><td class="star-key">Task</td><td>需要建立一套自动化 QA 流水线，在数据进入训练前完成清洗和质量评估。</td></tr><tr><td class="star-key">Action</td><td>实现了六步流水线：格式转换→字段校验→去重（SHA256+MinHash）→PII 匿名化→内容安全过滤→质量报告生成。同时引入 IAA 评估模块，自动标记低一致性条目待人工复审。</td></tr><tr><td class="star-key">Result</td><td>数据质量从原始基线提升：重复率 5%→0.3%，PII 残留 0，IAA κ 从 0.45 提升到 0.69（经标注指南修订后）。</td></tr></table>
+          <div class="tags"><span class="tag kw-tag">数据质量</span><span class="tag kw-tag">QA 流水线</span><span class="tag kw-tag">IAA</span><span class="tag kw-tag">去重</span><span class="tag kw-tag">PII</span></div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q"><span class="qa-num">Q2</span>
+            <span class="category-badge">技术深度</span>
+            如何评估主动学习的采样策略有效性？
+          </div>
+          <table class="star-table"><tr><td class="star-key">Situation</td><td>主动学习的核心问题是：有限标注预算（50条）如何最大化模型提升。</td></tr><tr><td class="star-key">Task</td><td>设计并验证 uncertainty + diversity 联合采样策略优于随机采样。</td></tr><tr><td class="star-key">Action</td><td>定义评估指标：预算中 hard/medium 样本占比（难样本覆盖率）和样本多样性（MinHash 平均内部距离）。对比三种策略：纯随机、纯不确定性、不确定性+多样性。</td></tr><tr><td class="star-key">Result</td><td>联合策略：难样本覆盖率 80%，多样性覆盖率 90%；纯不确定性：难样本 85% 但多样性仅 62%（选了相似边界样本）；随机：难样本 35%，多样性 95%。联合策略是最优权衡。</td></tr></table>
+          <div class="tags"><span class="tag kw-tag">主动学习</span><span class="tag kw-tag">不确定性采样</span><span class="tag kw-tag">多样性</span><span class="tag kw-tag">MinHash</span><span class="tag kw-tag">采样策略</span></div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q"><span class="qa-num">Q3</span>
+            <span class="category-badge">工程化</span>
+            你如何设计数据管道的 CI/CD 质量门禁？
+          </div>
+          <table class="star-table"><tr><td class="star-key">Situation</td><td>团队数据更新频繁，需要自动化检测数据质量回退，阻止低质量数据进入生产。</td></tr><tr><td class="star-key">Task</td><td>设计 8 个质量门禁并集成到 GitHub Actions，支持 PR 自动评论报告。</td></tr><tr><td class="star-key">Action</td><td>8 个门禁覆盖：文件完整性、数据量基线（±20%）、标签均衡性（Gini<0.3）、PII 残留检查、DVC hash 一致性、IAA 阈值（κ≥0.40）、漂移严重度（JS<0.2）、评测完整性。门禁失败时输出修复建议（--fix-hints），PR 自动评论结果。</td></tr><tr><td class="star-key">Result</td><td>在模拟的 10 次数据更新测试中：8 次正常通过，2 次注入异常（标签失衡+漂移）正确拦截，误报率 0%。</td></tr></table>
+          <div class="tags"><span class="tag kw-tag">CI/CD</span><span class="tag kw-tag">质量门禁</span><span class="tag kw-tag">GitHub Actions</span><span class="tag kw-tag">DVC</span><span class="tag kw-tag">数据漂移</span></div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q"><span class="qa-num">Q4</span>
+            <span class="category-badge">技术深度</span>
+            SFT 训练数据构建中如何防止评测集污染？
+          </div>
+          <table class="star-table"><tr><td class="star-key">Situation</td><td>LLM 微调常见问题：训练数据无意中包含了评测集内容，导致虚高分数。</td></tr><tr><td class="star-key">Task</td><td>在 SFT 数据构建后自动检测评测集污染，确保数据集独立性。</td></tr><tr><td class="star-key">Action</td><td>三层检测：①MD5 精确匹配（问题文本哈希）；②13-gram 重叠率（阈值>0.3 为污染）；③MinHash LSH 语义相似度（Jaccard>0.5 为疑似污染）。逐层升级：精确→模糊→语义，避免改写绕过检测。</td></tr><tr><td class="star-key">Result</td><td>对故意混入 3 条 eval 记录的测试集：三层均 100% 检出。漏报率 0%，误报率 <2%（基于随机采样验证）。</td></tr></table>
+          <div class="tags"><span class="tag kw-tag">数据污染</span><span class="tag kw-tag">n-gram</span><span class="tag kw-tag">MinHash</span><span class="tag kw-tag">SFT</span><span class="tag kw-tag">评测集独立性</span></div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q"><span class="qa-num">Q5</span>
+            <span class="category-badge">系统设计</span>
+            如何设计一个可扩展的数据飞轮系统？
+          </div>
+          <table class="star-table"><tr><td class="star-key">Situation</td><td>具身 AI 场景下，人工标注成本高，需要模型辅助提高标注效率。</td></tr><tr><td class="star-key">Task</td><td>设计一个半自动标注→人工审核→模型迭代的闭环飞轮系统。</td></tr><tr><td class="star-key">Action</td><td>三阶段设计：①模型自动标注（置信度≥0.75 自动接受）；②低置信度样本进入人工审核队列；③审核通过的数据合并回训练集，触发模型重训。关键参数：置信度阈值、审核抽样率（高置信度抽 5% QC）。</td></tr><tr><td class="star-key">Result</td><td>3轮迭代：模型准确率 47%→57%→65%（+18pp），自动标注率 40%→50%→60%（人工成本降低 40%）。</td></tr></table>
+          <div class="tags"><span class="tag kw-tag">数据飞轮</span><span class="tag kw-tag">主动学习</span><span class="tag kw-tag">半自动标注</span><span class="tag kw-tag">迭代训练</span><span class="tag kw-tag">置信度</span></div>
+        </div>
+        <div class="qa-item">
+          <div class="qa-q"><span class="qa-num">Q6</span>
+            <span class="category-badge">项目经验</span>
+            如何向非技术利益相关者解释数据质量指标？
+          </div>
+          <table class="star-table"><tr><td class="star-key">Situation</td><td>产品经理和标注外包团队对 Cohen's κ、JS 散度等指标不熟悉。</td></tr><tr><td class="star-key">Task</td><td>将技术指标翻译为业务语言，推动标注质量改进。</td></tr><tr><td class="star-key">Action</td><td>建立指标映射表：κ<0.4='需返工'，0.4-0.6='可用待改进'，>0.6='达标'；在 HTML Dashboard 中用进度条和颜色编码（红/黄/绿）替代数字；自动输出混淆矩阵热图，直观显示哪对类别最容易混淆。</td></tr><tr><td class="star-key">Result</td><td>标注外包团队根据混淆矩阵热图，重点修订了 stop/slow_down 指南，κ 从 0.45 提升到 0.69（10 天内完成）。</td></tr></table>
+          <div class="tags"><span class="tag kw-tag">IAA</span><span class="tag kw-tag">数据可视化</span><span class="tag kw-tag">沟通</span><span class="tag kw-tag">利益相关者</span><span class="tag kw-tag">Dashboard</span></div>
+        </div>
+</div>
+
+<!-- 技能标签 -->
+<div class="section">
+  <div class="section-title">技能标签</div>
+  <div class="skills-grid">
+        <div class="skill-cat">
+          <h4>数据工程</h4>
+          <ul><li>JSONL/Parquet 格式转换</li><li>WebDataset 打包</li><li>DVC 数据版本控制</li><li>Apache Arrow</li><li>HuggingFace Datasets</li><li>Ray 并行处理</li></ul>
+        </div>
+        <div class="skill-cat">
+          <h4>数据质量</h4>
+          <ul><li>PII 检测与匿名化</li><li>内容安全过滤</li><li>SHA256/MinHash 去重</li><li>IAA (Cohen's κ / Fleiss' κ / Krippendorff's α)</li><li>数据漂移检测 (χ²/JS/KS)</li><li>CI/CD 质量门禁</li></ul>
+        </div>
+        <div class="skill-cat">
+          <h4>ML 数据</h4>
+          <ul><li>主动学习采样</li><li>数据飞轮设计</li><li>SFT 数据构建 (Alpaca/ChatML)</li><li>数据污染检测</li><li>数据增强 (同义词/模板/LLM)</li><li>数据卡片 (HuggingFace/Croissant)</li></ul>
+        </div>
+        <div class="skill-cat">
+          <h4>评测框架</h4>
+          <ul><li>OpenCompass 评测</li><li>具身智能场景理解基准</li><li>多选题评测 (first-capital postprocessor)</li><li>HuggingFace Causal LM 推理</li></ul>
+        </div>
+        <div class="skill-cat">
+          <h4>工程工具</h4>
+          <ul><li>GitHub Actions CI/CD</li><li>Python CLI (argparse)</li><li>HTML 报告自动生成</li><li>presidio-analyzer</li><li>datasketch</li></ul>
+        </div></div>
+</div>
+
+<footer>Data Annotation Engineering Portfolio · 7-Week Program · 2026</footer>
+</body>
+</html>

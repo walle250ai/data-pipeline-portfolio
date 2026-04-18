@@ -1,0 +1,45 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/"
+  },
+  "@type": "cr:Dataset",
+  "name": "EmbodiedBench",
+  "description": "面向机器人与自动驾驶的单项选择题评测集，覆盖场景理解、运动规划、传感器感知、强化学习训练、数据标注五个核心类别，共三个难度等级。",
+  "license": "cc-by-4.0",
+  "inLanguage": "zh",
+  "dateCreated": "2026-04-18",
+  "cr:recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "name": "train",
+      "description": "具身智能场景理解评测集 训练集",
+      "cr:field": [
+        {
+          "@type": "cr:Field",
+          "name": "id",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "name": "text",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "name": "label",
+          "dataType": "sc:Text"
+        }
+      ]
+    }
+  ],
+  "cr:statistics": {
+    "totalExamples": 15,
+    "features": [
+      "count",
+      "categories",
+      "difficulties",
+      "avg_question_len"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-04-18T09:13:54.242944",
+  "rounds": [
+    {
+      "round": 1,
+      "stats": {
+        "auto": 293,
+        "human": 50,
+        "total": 343
+      },
+      "consistency": {
+        "total": 343,
+        "correct": 310,
+        "consistency": 90.4,
+        "by_source": {
+          "auto": {
+            "total": 293,
+            "correct": 293,
+            "consistency": 100.0
+          },
+          "human_reviewed": {
+            "total": 50,
+            "correct": 17,
+            "consistency": 34.0
+          }
+        }
+      },
+      "model_improvement": {
+        "round": 1,
+        "model_accuracy": 0.473,
+        "auto_label_rate": 0.4,
+        "human_review_rate": 0.6
+      }
+    }
+  ],
+  "final_merged_count": 343
+}

@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-04-18T10:03:43.376980",
+  "with_cot": true,
+  "multi_turn": true,
+  "formats": {
+    "alpaca": {
+      "count": 49,
+      "avg_output_len": 179.2,
+      "min_output_len": 114,
+      "max_output_len": 266,
+      "category_dist": {
+        "scene_understanding": 13,
+        "motion_planning": 9,
+        "sensor_perception": 11,
+        "rl_training": 8,
+        "data_annotation": 8
+      }
+    },
+    "sharegpt": {
+      "count": 49,
+      "avg_output_len": 179.2,
+      "min_output_len": 114,
+      "max_output_len": 266,
+      "category_dist": {
+        "unknown": 49
+      }
+    },
+    "chatml": {
+      "count": 249,
+      "avg_output_len": 135.5,
+      "min_output_len": 67,
+      "max_output_len": 266,
+      "category_dist": {
+        "scene_understanding": 13,
+        "motion_planning": 9,
+        "sensor_perception": 11,
+        "rl_training": 8,
+        "data_annotation": 8,
+        "multimodal_scene": 200
+      }
+    },
+    "openai": {
+      "count": 149,
+      "avg_output_len": 139.8,
+      "min_output_len": 66,
+      "max_output_len": 266,
+      "category_dist": {
+        "unknown": 49,
+        "multimodal_scene": 100
+      }
+    }
+  }
+}

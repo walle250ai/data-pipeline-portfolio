@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>IAA 标注一致性报告</title>
+<style>
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;padding:24px;color:#333;background:#f8f9fa}
+h1{color:#2c3e50}h2{color:#34495e;border-left:4px solid #3498db;padding-left:10px;margin:0 0 16px 0;font-size:1.1em}
+.card{background:white;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.metric{background:white;border-radius:10px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.metric .val{font-size:2em;font-weight:bold;color:#3498db}.metric .lbl{font-size:.85em;color:#7f8c8d;margin-top:4px}
+table{border-collapse:collapse;width:100%}
+th{background:#2c3e50;color:white;padding:10px;text-align:left;font-size:.9em}
+td{padding:9px 10px;border-bottom:1px solid #eee;font-size:.9em}
+.fleiss-box{display:inline-block;background:#e67e22;color:white;border-radius:12px;padding:16px 32px;font-size:2.5em;font-weight:bold;margin:12px 0}
+</style></head><body>
+<h1>IAA 标注一致性评估报告</h1>
+<p style="color:#7f8c8d">生成时间: 2026-04-18 09:20 | 样本数: 500 | 标注员: 3 名</p>
+
+<div class="metric-grid">
+  <div class="metric"><div class="val">500</div><div class="lbl">标注样本数</div></div>
+  <div class="metric"><div class="val">3</div><div class="lbl">标注员数</div></div>
+  <div class="metric"><div class="val" style="color:#e67e22">+0.548</div><div class="lbl">Fleiss' κ</div></div>
+  <div class="metric"><div class="val">50.6%</div><div class="lbl">全员一致率</div></div>
+</div>
+
+<div class="card">
+<h2>核心指标</h2>
+<p>Fleiss' Kappa（整体）: <span class="fleiss-box">+0.548</span> &nbsp; 中等一致</p>
+<p>Krippendorff's α: <b>+0.5482</b> &nbsp; 中等一致</p>
+<table><tr><th>标注员对</th><th>Cohen's κ</th><th>解释</th></tr><tr><td>01 vs 02</td><td style='color:#27ae60;font-weight:bold'>+0.6934</td><td>较好一致</td></tr><tr><td>01 vs 03</td><td style='color:#e67e22;font-weight:bold'>+0.5061</td><td>中等一致</td></tr><tr><td>02 vs 03</td><td style='color:#e67e22;font-weight:bold'>+0.4470</td><td>中等一致</td></tr></table>
+<p style="color:#888;font-size:.85em;margin-top:12px">
+κ 解释：&lt;0.20 轻微 | 0.20-0.40 尚可 | 0.40-0.60 中等 | 0.60-0.80 较好 | ≥0.80 高度一致
+</p>
+</div>
+
+<div class="card">
+<h2>难度维度一致率</h2>
+<table><tr><th>难度</th><th>一致/总计</th><th>进度</th><th>一致率</th></tr><tr><td>easy</td><td>119/197</td><td><div style='background:#e0e0e0;width:200px;height:16px;border-radius:4px'><div style='background:#3498db;width:60%;height:100%;border-radius:4px'></div></div></td><td>60.4%</td></tr><tr><td>medium</td><td>105/213</td><td><div style='background:#e0e0e0;width:200px;height:16px;border-radius:4px'><div style='background:#3498db;width:49%;height:100%;border-radius:4px'></div></div></td><td>49.3%</td></tr><tr><td>hard</td><td>29/90</td><td><div style='background:#e0e0e0;width:200px;height:16px;border-radius:4px'><div style='background:#3498db;width:32%;height:100%;border-radius:4px'></div></div></td><td>32.2%</td></tr></table>
+</div>
+
+<div class="card">
+<h2>标注员个人准确率（对比 Ground Truth）</h2>
+<table><tr><th>标注员</th><th>准确率进度</th><th>准确率</th></tr><tr><td>annotator_01</td><td><div style='background:#e0e0e0;width:200px;height:16px;border-radius:4px'><div style='background:#27ae60;width:95%;height:100%;border-radius:4px'></div></div></td><td style='color:#27ae60'>95.2%</td></tr><tr><td>annotator_02</td><td><div style='background:#e0e0e0;width:200px;height:16px;border-radius:4px'><div style='background:#e67e22;width:80%;height:100%;border-radius:4px'></div></div></td><td style='color:#e67e22'>80.4%</td></tr><tr><td>annotator_03</td><td><div style='background:#e0e0e0;width:200px;height:16px;border-radius:4px'><div style='background:#e74c3c;width:65%;height:100%;border-radius:4px'></div></div></td><td style='color:#e74c3c'>65.4%</td></tr></table>
+</div>
+
+<div class="card">
+<h2>最常见混淆标签对</h2>
+<table><tr><th>标签 A</th><th>标签 B</th><th>冲突次数</th></tr><tr><td>go_straight</td><td>slow_down</td><td>160</td></tr><tr><td>slow_down</td><td>stop</td><td>116</td></tr><tr><td>go_straight</td><td>turn_left</td><td>105</td></tr><tr><td>go_straight</td><td>stop</td><td>86</td></tr><tr><td>turn_left</td><td>turn_right</td><td>29</td></tr></table>
+<p style="color:#888;font-size:.85em;margin-top:8px">这些标签对是最容易混淆的，建议在标注指南中增加具体区分说明。</p>
+</div>
+</body></html>

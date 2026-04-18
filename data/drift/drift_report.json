@@ -1,0 +1,87 @@
+{
+  "label_dist": {
+    "ref": {
+      "go_straight": 0.251,
+      "turn_left": 0.111,
+      "turn_right": 0.069,
+      "slow_down": 0.323,
+      "stop": 0.246
+    },
+    "new": {
+      "go_straight": 0.21,
+      "turn_left": 0.14,
+      "turn_right": 0.0,
+      "slow_down": 0.28,
+      "stop": 0.37
+    },
+    "js_divergence": 0.1805,
+    "chi2_test": {
+      "chi2": 15.0742,
+      "p_value": 0.00455
+    },
+    "drift_detected": true
+  },
+  "scene_dist": {
+    "ref": {
+      "intersection": 0.115,
+      "highway": 0.147,
+      "parking": 0.129,
+      "tunnel": 0.124,
+      "rainy_road": 0.128,
+      "night_street": 0.124,
+      "construction": 0.117,
+      "school_zone": 0.116
+    },
+    "new": {
+      "intersection": 0.1,
+      "highway": 0.07,
+      "parking": 0.16,
+      "tunnel": 0.1,
+      "rainy_road": 0.23,
+      "night_street": 0.14,
+      "construction": 0.13,
+      "school_zone": 0.07
+    },
+    "js_divergence": 0.1399,
+    "drift_detected": true
+  },
+  "text_length": {
+    "ref_mean": 30.7,
+    "new_mean": 31.1,
+    "ref_std": 2.6,
+    "new_std": 2.4,
+    "ks_test": {
+      "ks_stat": 0.0762,
+      "p_value": 0.657876
+    },
+    "drift_detected": false
+  },
+  "difficulty_dist": {
+    "ref": {
+      "easy": 0.376,
+      "medium": 0.434,
+      "hard": 0.19
+    },
+    "new": {
+      "easy": 0.36,
+      "medium": 0.47,
+      "hard": 0.17
+    },
+    "js_divergence": 0.027,
+    "drift_detected": false
+  },
+  "semantic_drift": {
+    "cosine_distance": 0.0082,
+    "drift_detected": false
+  },
+  "summary": {
+    "ref_split": "train",
+    "new_split": "test",
+    "ref_size": 800,
+    "new_size": 100,
+    "dimensions_checked": 5,
+    "dimensions_drifted": 2,
+    "severity": "WARNING",
+    "timestamp": "2026-04-18T09:32:55.228049"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-04-18T09:30:23.720012",
+  "original_count": 15,
+  "augmented_count": 34,
+  "final_count": 49,
+  "target": 60,
+  "methods": {
+    "template": 11,
+    "synonym": 15,
+    "number_perturb": 3,
+    "rephrase": 5
+  },
+  "category_dist": {
+    "scene_understanding": 13,
+    "motion_planning": 9,
+    "sensor_perception": 11,
+    "rl_training": 8,
+    "data_annotation": 8
+  },
+  "difficulty_dist": {
+    "easy": 16,
+    "medium": 23,
+    "hard": 10
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "total": 1000,
+  "manual_queue": 50,
+  "auto_labeled": 293,
+  "conf_threshold": 0.75,
+  "budget": 50,
+  "avg_confidence": 0.6088,
+  "avg_entropy": 0.9187
+}

@@ -1,0 +1,5 @@
+outs:
+- md5: d13619b09f28cf5d06112f593b329447
+  size: 33541
+  hash: md5
+  path: embodied_bench_aug.jsonl

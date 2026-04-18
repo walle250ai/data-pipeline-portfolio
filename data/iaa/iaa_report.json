@@ -1,0 +1,142 @@
+{
+  "n_items": 500,
+  "n_annotators": 3,
+  "cohen_kappa": {
+    "01 vs 02": 0.6934,
+    "01 vs 03": 0.5061,
+    "02 vs 03": 0.447
+  },
+  "fleiss_kappa": 0.5479,
+  "krippendorff_alpha": 0.5482,
+  "annotator_accuracy": {
+    "annotator_01": 95.2,
+    "annotator_02": 80.4,
+    "annotator_03": 65.4
+  },
+  "disagreement": {
+    "full_agreement_rate": 50.6,
+    "by_difficulty": {
+      "easy": {
+        "rate": 60.4,
+        "total": 197,
+        "agree": 119
+      },
+      "medium": {
+        "rate": 49.3,
+        "total": 213,
+        "agree": 105
+      },
+      "hard": {
+        "rate": 32.2,
+        "total": 90,
+        "agree": 29
+      }
+    },
+    "by_scene": {
+      "school_zone": {
+        "rate": 52.8,
+        "total": 53,
+        "agree": 28
+      },
+      "tunnel": {
+        "rate": 51.6,
+        "total": 62,
+        "agree": 32
+      },
+      "night_street": {
+        "rate": 44.1,
+        "total": 59,
+        "agree": 26
+      },
+      "construction": {
+        "rate": 54.1,
+        "total": 61,
+        "agree": 33
+      },
+      "parking": {
+        "rate": 50.0,
+        "total": 56,
+        "agree": 28
+      },
+      "rainy_road": {
+        "rate": 54.9,
+        "total": 71,
+        "agree": 39
+      },
+      "intersection": {
+        "rate": 55.2,
+        "total": 58,
+        "agree": 32
+      },
+      "highway": {
+        "rate": 43.8,
+        "total": 80,
+        "agree": 35
+      }
+    },
+    "by_label": {
+      "stop": {
+        "rate": 51.5,
+        "total": 130,
+        "agree": 67
+      },
+      "slow_down": {
+        "rate": 48.4,
+        "total": 155,
+        "agree": 75
+      },
+      "go_straight": {
+        "rate": 48.0,
+        "total": 127,
+        "agree": 61
+      },
+      "turn_left": {
+        "rate": 50.9,
+        "total": 53,
+        "agree": 27
+      },
+      "turn_right": {
+        "rate": 65.7,
+        "total": 35,
+        "agree": 23
+      }
+    },
+    "top_confusion_pairs": [
+      {
+        "pair": [
+          "go_straight",
+          "slow_down"
+        ],
+        "count": 160
+      },
+      {
+        "pair": [
+          "slow_down",
+          "stop"
+        ],
+        "count": 116
+      },
+      {
+        "pair": [
+          "go_straight",
+          "turn_left"
+        ],
+        "count": 105
+      },
+      {
+        "pair": [
+          "go_straight",
+          "stop"
+        ],
+        "count": 86
+      },
+      {
+        "pair": [
+          "turn_left",
+          "turn_right"
+        ],
+        "count": 29
+      }
+    ]
+  }
+}

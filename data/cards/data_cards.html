@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>数据集卡片</title>
+<style>
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;padding:24px;background:#f8f9fa;color:#333;max-width:900px;margin:0 auto}
+h1{color:#2c3e50}h2{color:#34495e;border-left:4px solid #e67e22;padding-left:10px;font-size:1.1em}
+.card{background:white;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+</style></head><body>
+<h1>数据集卡片汇总</h1>
+<p style="color:#888">生成时间: 2026-04-18 10:07 | 数据集总数: 4</p>
+<div class="card">
+<h2>数据集列表</h2>
+<ul><li><b>具身智能场景理解评测集</b>（15 条）</li><li><b>CARLA 自动驾驶多模态场景数据集</b>（1000 条）</li><li><b>具身智能 SFT 指令微调数据集</b>（249 条）</li><li><b>合并标注数据集（数据飞轮输出）</b>（343 条）</li></ul>
+</div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <h3 style="margin:0 0 6px;color:#2c3e50">具身智能场景理解评测集</h3>
+              <span style="font-size:.8em;color:#888">EmbodiedBench · cc-by-4.0 · zh</span>
+            </div>
+            <div style="background:#3498db;color:white;border-radius:8px;padding:8px 16px;text-align:center">
+              <div style="font-size:1.5em;font-weight:bold">15</div>
+              <div style="font-size:.75em">条记录</div>
+            </div>
+          </div>
+          <p style="color:#555;margin:12px 0;font-size:.9em">面向机器人与自动驾驶的单项选择题评测集，覆盖场景理解、运动规划、传感器感知、强化学习训练、数据标注五个核心类别，共三个难度等级。</p>
+          <ul style="color:#666;font-size:.85em;margin:0;padding-left:20px"><li><b>categories</b>: scene_understanding:3 / motion_planning:3 / sensor_perception:3</li><li><b>difficulties</b>: medium:7 / easy:4 / hard:4</li><li><b>avg_question_len</b>: 74.1</li></ul>
+          <p style="color:#e67e22;font-size:.82em;margin:10px 0 0;border-top:1px solid #eee;padding-top:8px">
+            ⚠ 超出范围：不适用于连续控制任务或真实机器人部署评估。
+          </p>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <h3 style="margin:0 0 6px;color:#2c3e50">CARLA 自动驾驶多模态场景数据集</h3>
+              <span style="font-size:.8em;color:#888">CARLA-MultiModal-Driving · mit · zh</span>
+            </div>
+            <div style="background:#3498db;color:white;border-radius:8px;padding:8px 16px;text-align:center">
+              <div style="font-size:1.5em;font-weight:bold">1000</div>
+              <div style="font-size:.75em">条记录</div>
+            </div>
+          </div>
+          <p style="color:#555;margin:12px 0;font-size:.9em">基于 CARLA 仿真环境生成的自动驾驶场景数据集，包含 8 种城市场景、6 种天气条件、6 种障碍物类型的组合，每条记录含场景图像（224×224）和自然语言描述。</p>
+          <ul style="color:#666;font-size:.85em;margin:0;padding-left:20px"><li><b>scenes</b>: highway:138 / night_street:131 / parking:130</li><li><b>weathers</b>: 小雨:180 / 大雨:176 / 阴天:169</li><li><b>difficulties</b>: medium:423 / easy:384 / hard:193</li><li><b>image_size</b>: 224×224</li><li><b>avg_desc_len</b>: 30.8</li></ul>
+          <p style="color:#e67e22;font-size:.82em;margin:10px 0 0;border-top:1px solid #eee;padding-top:8px">
+            ⚠ 超出范围：不代表真实道路分布，仅用于仿真研究。
+          </p>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <h3 style="margin:0 0 6px;color:#2c3e50">具身智能 SFT 指令微调数据集</h3>
+              <span style="font-size:.8em;color:#888">EmbodiedSFT · cc-by-nc-4.0 · zh</span>
+            </div>
+            <div style="background:#3498db;color:white;border-radius:8px;padding:8px 16px;text-align:center">
+              <div style="font-size:1.5em;font-weight:bold">249</div>
+              <div style="font-size:.75em">条记录</div>
+            </div>
+          </div>
+          <p style="color:#555;margin:12px 0;font-size:.9em">基于具身智能评测集构建的指令微调数据，包含 CoT 推理链和多轮对话，支持 Alpaca/ShareGPT/ChatML/OpenAI 格式。注意：本数据集与评测集存在 N-gram 重叠，不可用于评测。</p>
+          <ul style="color:#666;font-size:.85em;margin:0;padding-left:20px"><li><b>avg_output_len</b>: 135.5</li><li><b>categories</b>: unknown:200 / scene_understanding:13 / sensor_perception:11</li><li><b>format</b>: ChatML</li></ul>
+          <p style="color:#e67e22;font-size:.82em;margin:10px 0 0;border-top:1px solid #eee;padding-top:8px">
+            ⚠ 超出范围：不可作为独立评测集使用（存在数据污染风险）。
+          </p>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <h3 style="margin:0 0 6px;color:#2c3e50">合并标注数据集（数据飞轮输出）</h3>
+              <span style="font-size:.8em;color:#888">MergedAnnotation-Flywheel · mit · zh</span>
+            </div>
+            <div style="background:#3498db;color:white;border-radius:8px;padding:8px 16px;text-align:center">
+              <div style="font-size:1.5em;font-weight:bold">343</div>
+              <div style="font-size:.75em">条记录</div>
+            </div>
+          </div>
+          <p style="color:#555;margin:12px 0;font-size:.9em">经过 3 轮数据飞轮迭代后的合并标注数据集，包含自动标注（置信度 ≥ 0.75）和人工审核标注，标注一致性 Fleiss' κ ≈ 0.55。</p>
+          <ul style="color:#666;font-size:.85em;margin:0;padding-left:20px"><li><b>label_sources</b>: auto:293 / human_reviewed:50</li><li><b>difficulties</b>: easy:255 / medium:60 / hard:28</li><li><b>label_dist</b>: 减速:40 / 变道右:18 / 停车观察:17</li></ul>
+          <p style="color:#e67e22;font-size:.82em;margin:10px 0 0;border-top:1px solid #eee;padding-top:8px">
+            ⚠ 超出范围：人工审核样本比例较低（~15%），高精度任务需补充标注。
+          </p>
+        </div>
+</body></html>

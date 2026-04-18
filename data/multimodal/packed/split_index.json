@@ -1,0 +1,19 @@
+{
+  "train": [
+    "data/multimodal/packed/train-000.tar",
+    "data/multimodal/packed/train-001.tar"
+  ],
+  "val": [
+    "data/multimodal/packed/val-000.tar"
+  ],
+  "test": [
+    "data/multimodal/packed/test-000.tar"
+  ],
+  "total": 1000,
+  "shard_size": 500,
+  "split_ratios": [
+    0.8,
+    0.1,
+    0.1
+  ]
+}

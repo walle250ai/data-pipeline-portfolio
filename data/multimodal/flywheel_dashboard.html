@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>数据飞轮 Dashboard</title>
+<style>
+body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; padding:24px; color:#333; background:#f8f9fa; }
+h1 { color:#2c3e50; margin-bottom:4px; }
+.subtitle { color:#7f8c8d; margin-bottom:24px; font-size:0.95em; }
+.card { background:white; border-radius:12px; padding:20px; margin-bottom:20px;
+         box-shadow:0 2px 8px rgba(0,0,0,.08); }
+h2 { color:#34495e; border-left:4px solid #3498db; padding-left:10px;
+      margin:0 0 16px 0; font-size:1.1em; }
+table { border-collapse:collapse; width:100%; }
+th { background:#2c3e50; color:white; padding:10px; text-align:left; font-size:0.9em; }
+td { padding:9px 10px; border-bottom:1px solid #eee; font-size:0.9em; }
+.metric-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px; }
+.metric { background:white; border-radius:10px; padding:16px; text-align:center;
+           box-shadow:0 2px 8px rgba(0,0,0,.08); }
+.metric .val { font-size:2em; font-weight:bold; color:#3498db; }
+.metric .lbl { font-size:0.85em; color:#7f8c8d; margin-top:4px; }
+svg { width:100%; height:220px; }
+.legend { font-size:0.85em; color:#555; margin-top:8px; }
+</style></head>
+<body>
+<h1>数据飞轮 — 半自动标注迭代报告</h1>
+<p class="subtitle">生成时间: 2026-04-18 09:13 &nbsp;|&nbsp;
+迭代轮次: 1 轮</p>
+
+<div class="metric-grid">
+  <div class="metric"><div class="val">1</div><div class="lbl">迭代轮次</div></div>
+  <div class="metric"><div class="val">343</div><div class="lbl">累计标注</div></div>
+  <div class="metric"><div class="val">47.3%</div><div class="lbl">最终模型准确率</div></div>
+  <div class="metric"><div class="val">40%</div><div class="lbl">最终自动化率</div></div>
+</div>
+
+<div class="card">
+<h2>模型准确率 & 自动化率曲线</h2>
+<svg viewBox="0 0 640 220">
+  <!-- 坐标轴 -->
+  <line x1="40" y1="10" x2="40" y2="200" stroke="#ccc" stroke-width="1"/>
+  <line x1="40" y1="200" x2="620" y2="200" stroke="#ccc" stroke-width="1"/>
+  <!-- 网格线 -->
+  <line x1="40" y1="168" x2="620" y2="168" stroke="#eee" stroke-width="1"/><text x="5" y="172" font-size="10" fill="#999">20%</text><line x1="40" y1="136" x2="620" y2="136" stroke="#eee" stroke-width="1"/><text x="5" y="140" font-size="10" fill="#999">40%</text><line x1="40" y1="104" x2="620" y2="104" stroke="#eee" stroke-width="1"/><text x="5" y="108" font-size="10" fill="#999">60%</text><line x1="40" y1="72" x2="620" y2="72" stroke="#eee" stroke-width="1"/><text x="5" y="76" font-size="10" fill="#999">80%</text><line x1="40" y1="40" x2="620" y2="40" stroke="#eee" stroke-width="1"/><text x="5" y="44" font-size="10" fill="#999">100%</text>
+  <!-- 准确率折线 -->
+  <polyline points="40,125" fill="none" stroke="#3498db" stroke-width="2.5"/>
+  <circle cx="40" cy="125" r="5" fill="#3498db"/>
+  <!-- 自动化率折线 -->
+  <polyline points="40,136" fill="none" stroke="#27ae60" stroke-width="2.5" stroke-dasharray="6,3"/>
+  <circle cx="40" cy="136" r="5" fill="#27ae60"/>
+  <!-- X 轴标签 -->
+  <text x="40" y="215" font-size="10" fill="#666" text-anchor="middle">R1</text>
+</svg>
+<div class="legend">
+  <span style="color:#3498db">■</span> 模型准确率 &nbsp;&nbsp;
+  <span style="color:#27ae60">■</span> 自动标注率（虚线）
+</div>
+</div>
+
+<div class="card">
+<h2>各轮迭代详情</h2>
+<table>
+<tr><th>轮次</th><th>模型准确率</th><th>自动标注率</th><th>新增总量</th>
+    <th>自动标注</th><th>人工审核</th><th>标签一致率</th></tr>
+
+        <tr>
+          <td>Round 1</td>
+          <td>47.3%</td>
+          <td>40%</td>
+          <td>343</td>
+          <td>293</td>
+          <td>50</td>
+          <td>90.4%</td>
+        </tr>
+</table>
+</div>
+
+<div class="card">
+<h2>数据飞轮原理</h2>
+<p style="color:#555;line-height:1.8">
+  <b>数据飞轮（Data Flywheel）</b>是 ML 工程中提升数据质量效率的核心方法：<br>
+  ① 用现有模型对未标注数据打分，高置信度样本<b>自动标注</b>；<br>
+  ② 低置信度样本通过<b>主动学习</b>（不确定性 + 多样性采样）送人工审核；<br>
+  ③ 人工审核结果合并入训练集，<b>重新训练模型</b>；<br>
+  ④ 新模型置信度提高 → 自动标注比例上升 → 人工成本下降 → 进入正向循环。
+</p>
+</div>
+</body></html>

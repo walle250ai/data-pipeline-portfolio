@@ -1,0 +1,26 @@
+{
+  "total": 6,
+  "label_distribution": {
+    "road": 3,
+    "building": 2,
+    "pedestrian": 1
+  },
+  "label_count": 3,
+  "missing_rate_pct": {
+    "id": 0.0,
+    "image_url": 16.7,
+    "label": 0.0,
+    "note": 0.0,
+    "lead_time_sec": 0.0,
+    "annotated_at": 0.0
+  },
+  "lead_time_stats_sec": {
+    "min": 1.0,
+    "max": 6.7,
+    "mean": 4.02,
+    "median": 4.2
+  },
+  "annotations_by_date": {
+    "2026-04-17": 6
+  }
+}

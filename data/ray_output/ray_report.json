@@ -1,0 +1,22 @@
+{
+  "n": 20000,
+  "num_cpus": 4,
+  "sequential_time": 5.085,
+  "sequential_throughput": 3932.8,
+  "ray_time": 4.874,
+  "ray_throughput": 4103.1,
+  "speedup": 1.04,
+  "stats": {
+    "total": 20000,
+    "passed": 19177,
+    "pass_rate": 95.9,
+    "pii_count": 823,
+    "language_dist": {
+      "zh": 20000
+    },
+    "quality_score_dist": {
+      "90-100": 19177,
+      "70-89": 823
+    }
+  }
+}

@@ -1,0 +1,89 @@
+name: Data Quality Gates
+
+on:
+  push:
+    paths:
+      - 'data/**'
+      - '*.py'
+      - 'dvc.yaml'
+  pull_request:
+    paths:
+      - 'data/**'
+      - '*.py'
+
+jobs:
+  data-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install dvc scipy datasets pillow datasketch \
+                      presidio-analyzer presidio-anonymizer \
+                      spacy pyarrow pandas
+          python -m spacy download zh_core_web_sm
+
+      - name: DVC pull data
+        run: dvc pull
+        # 从远端存储（S3/GCS/SSH）拉取大文件
+        # 本地开发用 dvc pull --remote localstore
+
+      - name: Run QA pipeline
+        run: python qa_pipeline.py
+
+      - name: Run IAA check
+        run: python 10_iaa_metrics.py --n-items 500
+
+      - name: Run drift detection
+        run: python 14_drift_detect.py
+
+      - name: Run data augmentation
+        run: python 13_data_augment.py --target 60
+
+      - name: CI Gate validation
+        run: |
+          python 15_ci_validate.py --fix-hints
+          # exit 1 时自动阻断 PR merge
+
+      - name: Upload CI report
+        if: always()  # 失败时也上传报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-report-${{ github.sha }}
+          path: |
+            ci_report.json
+            data/iaa/iaa_report.html
+            data/drift/drift_report.html
+            data/qa_output/report.html
+
+      - name: Comment PR with results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(fs.readFileSync('ci_report.json', 'utf8'));
+            const passed = report.n_passed;
+            const total = report.n_total;
+            const icon = report.all_passed ? '✅' : '❌';
+            const body = `## ${icon} 数据质量检查结果\n\n` +
+              `**通过门禁**: ${passed}/${total}\n\n` +
+              `| 门禁 | 状态 |\n|------|------|\n` +
+              Object.entries(report.gates).map(([k, v]) =>
+                `| Gate ${k} | ${v.passed ? '✅ PASS' : '❌ FAIL'} ${v.detail || ''} |`
+              ).join('\n');
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: body
+            });

@@ -1,0 +1,45 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/"
+  },
+  "@type": "cr:Dataset",
+  "name": "MergedAnnotation-Flywheel",
+  "description": "经过 3 轮数据飞轮迭代后的合并标注数据集，包含自动标注（置信度 ≥ 0.75）和人工审核标注，标注一致性 Fleiss' κ ≈ 0.55。",
+  "license": "mit",
+  "inLanguage": "zh",
+  "dateCreated": "2026-04-18",
+  "cr:recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "name": "train",
+      "description": "合并标注数据集（数据飞轮输出） 训练集",
+      "cr:field": [
+        {
+          "@type": "cr:Field",
+          "name": "id",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "name": "text",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "name": "label",
+          "dataType": "sc:Text"
+        }
+      ]
+    }
+  ],
+  "cr:statistics": {
+    "totalExamples": 343,
+    "features": [
+      "count",
+      "label_sources",
+      "difficulties",
+      "label_dist"
+    ]
+  }
+}

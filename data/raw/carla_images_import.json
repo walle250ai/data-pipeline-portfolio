@@ -1,0 +1,27 @@
+[
+  {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/I-80_Eastshore_Freeway.jpg/1280px-I-80_Eastshore_Freeway.jpg",
+    "label": "",
+    "note": "highway_scene"
+  },
+  {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/GoldenGateBridge-001.jpg/1280px-GoldenGateBridge-001.jpg",
+    "label": "",
+    "note": "bridge_road_scene"
+  },
+  {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/All_Gizah_Pyramids.jpg/1280px-All_Gizah_Pyramids.jpg",
+    "label": "",
+    "note": "outdoor_open_area"
+  },
+  {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Empire_State_Building_%28aerial_view%29.jpg/800px-Empire_State_Building_%28aerial_view%29.jpg",
+    "label": "",
+    "note": "urban_scene"
+  },
+  {
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Cute_dog.jpg/1280px-Cute_dog.jpg",
+    "label": "",
+    "note": "object_detection_practice"
+  }
+]

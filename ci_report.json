@@ -1,0 +1,62 @@
+{
+  "gates": {
+    "1": {
+      "passed": true,
+      "missing_files": [],
+      "empty_files": [],
+      "detail": "缺失 0 个，空文件 0 个",
+      "fix": ""
+    },
+    "2": {
+      "passed": true,
+      "violations": [],
+      "detail": "0 个文件不足最小量",
+      "fix": ""
+    },
+    "3": {
+      "passed": true,
+      "violations": [],
+      "top_label": "减速",
+      "top_label_ratio": 0.101,
+      "detail": "最高标签 '减速' 占比 10.1%",
+      "fix": ""
+    },
+    "4": {
+      "passed": true,
+      "pii_occurrences": [],
+      "detail": "发现 0 处 PII 残留",
+      "fix": ""
+    },
+    "5": {
+      "passed": true,
+      "mismatches": [],
+      "detail": "0 个文件哈希不匹配",
+      "fix": ""
+    },
+    "6": {
+      "passed": true,
+      "fleiss_kappa": 0.5479,
+      "threshold": 0.4,
+      "detail": "Fleiss' κ = 0.5479 (阈值 ≥ 0.4)",
+      "fix": ""
+    },
+    "7": {
+      "passed": true,
+      "severity": "WARNING",
+      "dimensions_drifted": 2,
+      "detail": "漂移严重程度: WARNING，2 个维度漂移",
+      "fix": ""
+    },
+    "8": {
+      "passed": true,
+      "total_questions": 15,
+      "issues": [],
+      "detail": "15 道题，0 个问题",
+      "fix": ""
+    }
+  },
+  "all_passed": true,
+  "n_passed": 8,
+  "n_total": 8,
+  "timestamp": "2026-04-18T09:34:48.111329"
+}

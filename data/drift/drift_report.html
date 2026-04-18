@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>数据漂移检测报告</title>
+<style>
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;padding:24px;color:#333;background:#f8f9fa}
+h1{color:#2c3e50}h2{color:#34495e;border-left:4px solid #3498db;padding-left:10px;margin:0 0 16px 0;font-size:1.1em}
+.card{background:white;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.severity-box{display:inline-block;background:#e67e22;color:white;border-radius:10px;padding:12px 28px;font-size:2em;font-weight:bold;margin:12px 0}
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.metric{background:white;border-radius:10px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.metric .val{font-size:1.8em;font-weight:bold;color:#3498db}.metric .lbl{font-size:.82em;color:#7f8c8d;margin-top:4px}
+table{border-collapse:collapse;width:100%}
+th{background:#2c3e50;color:white;padding:10px;text-align:left;font-size:.9em}
+td{padding:9px 10px;border-bottom:1px solid #eee;font-size:.9em}
+</style></head><body>
+<h1>数据漂移检测报告</h1>
+<p style="color:#888">参考集: train (800 条) → 检测集: test (100 条) | 2026-04-18T09:32</p>
+
+<div class="card">
+<h2>综合告警</h2>
+<p>严重程度: <span class="severity-box">WARNING</span></p>
+<p>检测维度 5 个，漂移 <b style="color:#e67e22">2</b> 个</p>
+</div>
+
+<div class="metric-grid">
+  <div class="metric"><div class="val">5</div><div class="lbl">检测维度</div></div>
+  <div class="metric"><div class="val" style="color:#e67e22">2</div><div class="lbl">漂移维度</div></div>
+  <div class="metric"><div class="val">0.180</div><div class="lbl">标签JS散度</div></div>
+  <div class="metric"><div class="val">0.008</div><div class="lbl">语义余弦距离</div></div>
+</div>
+
+<div class="card">
+<h2>各维度检测结果</h2>
+<table><tr><th>维度</th><th>指标</th><th>数值</th><th>状态</th></tr><tr style="background:#fadbd8">
+          <td>标签分布</td><td>JS散度</td>
+          <td><b>0.1805</b></td><td>⚠ 漂移</td></tr><tr style="background:#fadbd8">
+          <td>场景分布</td><td>JS散度</td>
+          <td><b>0.1399</b></td><td>⚠ 漂移</td></tr><tr style="background:#d5f5e3">
+          <td>文本长度</td><td>KS统计量</td>
+          <td><b>0.0762</b></td><td>✓ 正常</td></tr><tr style="background:#d5f5e3">
+          <td>难度分布</td><td>JS散度</td>
+          <td><b>0.0270</b></td><td>✓ 正常</td></tr><tr style="background:#d5f5e3">
+          <td>语义嵌入</td><td>余弦距离</td>
+          <td><b>0.0082</b></td><td>✓ 正常</td></tr></table>
+<p style="color:#888;font-size:.82em;margin-top:8px">
+阈值：JS散度 &gt; 0.10 / KS p &lt; 0.05 / 余弦距离 &gt; 0.05 视为漂移
+</p>
+</div>
+
+<div class="card">
+<h2>标签分布对比</h2>
+<table><tr><th>标签</th><th>参考集</th><th>检测集</th><th>变化</th></tr><tr>
+          <td>go_straight</td>
+          <td>25.1%</td><td>21.0%</td>
+          <td style="color:#27ae60">-4.1%</td></tr><tr>
+          <td>turn_left</td>
+          <td>11.1%</td><td>14.0%</td>
+          <td style="color:#27ae60">+2.9%</td></tr><tr>
+          <td>turn_right</td>
+          <td>6.9%</td><td>0.0%</td>
+          <td style="color:#e74c3c">-6.9%</td></tr><tr>
+          <td>slow_down</td>
+          <td>32.3%</td><td>28.0%</td>
+          <td style="color:#27ae60">-4.3%</td></tr><tr>
+          <td>stop</td>
+          <td>24.6%</td><td>37.0%</td>
+          <td style="color:#e74c3c">+12.4%</td></tr></table>
+</div>
+
+<div class="card">
+<h2>处理建议</h2>
+<ul style="color:#555;line-height:2">
+  <li>若 <b>标签漂移</b>：检查采集流程，是否某类场景过多采集；更新标签分布基线。</li>
+  <li>若 <b>场景漂移</b>：确认新数据来源是否代表真实部署环境。</li>
+  <li>若 <b>语义漂移</b>：可能标注指南变更或标注员替换，检查描述模板。</li>
+  <li><b>OK</b>状态：数据分布稳定，可正常推进训练。</li>
+</ul>
+</div>
+</body></html>

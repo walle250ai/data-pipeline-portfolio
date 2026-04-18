@@ -1,0 +1,75 @@
+stages:
+  generate_mock:
+    cmd: python gen_multimodal_mock.py --num 1000
+    deps:
+      - gen_multimodal_mock.py
+    outs:
+      - data/multimodal/metadata.jsonl
+      - data/multimodal/images
+
+  qa_pipeline:
+    cmd: python qa_pipeline.py
+    deps:
+      - qa_pipeline.py
+      - format_convert_lib.py
+      - validate_lib.py
+      - dedup_lib.py
+      - pii_lib.py
+      - safety_lib.py
+      - data/raw/carla_annotated.jsonl
+    outs:
+      - data/qa_output/qa_output.jsonl
+      - data/qa_output/pipeline_report.json
+
+  pack_webdataset:
+    cmd: python 07_webdataset_pack.py --shard-size 500
+    deps:
+      - 07_webdataset_pack.py
+      - data/multimodal/metadata.jsonl
+    outs:
+      - data/multimodal/packed
+
+  active_learn:
+    cmd: python 08_active_learn.py --budget 50
+    deps:
+      - 08_active_learn.py
+      - data/multimodal/metadata.jsonl
+    outs:
+      - data/multimodal/active_learn_queue.jsonl
+      - data/multimodal/auto_labeled.jsonl
+      - data/multimodal/active_learn_report.json
+
+  flywheel:
+    cmd: python 09_data_flywheel.py --rounds 3
+    deps:
+      - 09_data_flywheel.py
+      - data/multimodal/auto_labeled.jsonl
+      - data/multimodal/active_learn_queue.jsonl
+    outs:
+      - data/multimodal/merged_dataset.jsonl
+      - data/multimodal/flywheel_report.json
+
+  iaa:
+    cmd: python 10_iaa_metrics.py --n-items 500
+    deps:
+      - 10_iaa_metrics.py
+      - data/multimodal/metadata.jsonl
+    outs:
+      - data/iaa/annotations_raw.jsonl
+      - data/iaa/iaa_report.json
+
+  augment:
+    cmd: python 13_data_augment.py --target 60
+    deps:
+      - 13_data_augment.py
+    outs:
+      - data/augmented/embodied_bench_aug.jsonl
+      - data/augmented/augment_report.json
+
+  drift_detect:
+    cmd: python 14_drift_detect.py
+    deps:
+      - 14_drift_detect.py
+      - data/multimodal/metadata.jsonl
+    outs:
+      - data/drift/drift_report.json

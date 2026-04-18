@@ -1,0 +1,642 @@
+{
+  "timestamp": "2026-04-18T10:05:02.311667",
+  "scenarios": [
+    {
+      "total_eval": 15,
+      "contaminated": 15,
+      "clean": 0,
+      "contamination_rate": 100.0,
+      "by_method": {
+        "exact_match": 0,
+        "ngram_13": 15,
+        "minhash": 1
+      },
+      "contaminated_ids": [
+        "eb_014",
+        "eb_009",
+        "eb_007",
+        "eb_005",
+        "eb_012",
+        "eb_008",
+        "eb_010",
+        "eb_001",
+        "eb_006",
+        "eb_002",
+        "eb_011",
+        "eb_015",
+        "eb_004",
+        "eb_013",
+        "eb_003"
+      ],
+      "details": {
+        "eb_001": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7458
+          }
+        ],
+        "eb_002": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6327
+          }
+        ],
+        "eb_003": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7042
+          }
+        ],
+        "eb_004": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6975
+          }
+        ],
+        "eb_005": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.8413
+          }
+        ],
+        "eb_006": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6535
+          }
+        ],
+        "eb_007": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6429
+          }
+        ],
+        "eb_008": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7445
+          }
+        ],
+        "eb_009": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6863
+          },
+          {
+            "method": "minhash",
+            "similarity": 0.5469
+          }
+        ],
+        "eb_010": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7029
+          }
+        ],
+        "eb_011": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6952
+          }
+        ],
+        "eb_012": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6667
+          }
+        ],
+        "eb_013": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6562
+          }
+        ],
+        "eb_014": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7097
+          }
+        ],
+        "eb_015": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6892
+          }
+        ]
+      },
+      "scenario": "原始评测集 vs 训练集"
+    },
+    {
+      "total_eval": 49,
+      "contaminated": 49,
+      "clean": 0,
+      "contamination_rate": 100.0,
+      "by_method": {
+        "exact_match": 0,
+        "ngram_13": 49,
+        "minhash": 4
+      },
+      "contaminated_ids": [
+        "eb_aug_sens_001",
+        "eb_014",
+        "eb_aug_data_001",
+        "eb_014_syn",
+        "eb_005_reph",
+        "eb_005",
+        "eb_005_syn",
+        "eb_012",
+        "eb_002_syn",
+        "eb_015",
+        "eb_011",
+        "eb_012_syn",
+        "eb_015_syn",
+        "eb_aug_moti_001",
+        "eb_aug_rl_t_001",
+        "eb_004_syn",
+        "eb_005_num",
+        "eb_013_syn",
+        "eb_014_reph",
+        "eb_008_syn",
+        "eb_007",
+        "eb_010_syn",
+        "eb_aug_scen_001",
+        "eb_009_syn",
+        "eb_aug_scen_002",
+        "eb_aug_moti_002",
+        "eb_010",
+        "eb_001",
+        "eb_006",
+        "eb_004",
+        "eb_aug_sens_002",
+        "eb_003",
+        "eb_002_reph",
+        "eb_011_syn",
+        "eb_013_reph",
+        "eb_004_reph",
+        "eb_aug_data_002",
+        "eb_aug_scen_003",
+        "eb_001_num",
+        "eb_009",
+        "eb_001_syn",
+        "eb_aug_scen_004",
+        "eb_006_syn",
+        "eb_008",
+        "eb_002",
+        "eb_007_syn",
+        "eb_013",
+        "eb_011_num",
+        "eb_003_syn"
+      ],
+      "details": {
+        "eb_001": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7458
+          }
+        ],
+        "eb_002": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6327
+          }
+        ],
+        "eb_003": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7042
+          }
+        ],
+        "eb_004": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6975
+          }
+        ],
+        "eb_005": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.8413
+          }
+        ],
+        "eb_006": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6535
+          }
+        ],
+        "eb_007": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6429
+          }
+        ],
+        "eb_008": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7445
+          }
+        ],
+        "eb_009": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6863
+          },
+          {
+            "method": "minhash",
+            "similarity": 0.5469
+          }
+        ],
+        "eb_010": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7029
+          }
+        ],
+        "eb_011": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6952
+          }
+        ],
+        "eb_012": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6667
+          }
+        ],
+        "eb_013": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6562
+          }
+        ],
+        "eb_014": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7097
+          }
+        ],
+        "eb_015": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6892
+          }
+        ],
+        "eb_aug_scen_001": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.5714
+          }
+        ],
+        "eb_aug_scen_002": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.5714
+          }
+        ],
+        "eb_aug_scen_003": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.5094
+          }
+        ],
+        "eb_aug_scen_004": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.5814
+          }
+        ],
+        "eb_aug_moti_001": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7091
+          }
+        ],
+        "eb_aug_moti_002": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.4483
+          }
+        ],
+        "eb_aug_sens_001": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.4507
+          }
+        ],
+        "eb_aug_sens_002": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.44
+          }
+        ],
+        "eb_aug_rl_t_001": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7108
+          }
+        ],
+        "eb_aug_data_001": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.5846
+          }
+        ],
+        "eb_aug_data_002": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.5877
+          }
+        ],
+        "eb_001_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7581
+          }
+        ],
+        "eb_002_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.617
+          }
+        ],
+        "eb_003_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7162
+          }
+        ],
+        "eb_004_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7025
+          }
+        ],
+        "eb_005_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.8438
+          }
+        ],
+        "eb_006_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6569
+          }
+        ],
+        "eb_007_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6484
+          }
+        ],
+        "eb_008_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7482
+          },
+          {
+            "method": "minhash",
+            "similarity": 0.5156
+          }
+        ],
+        "eb_009_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6903
+          },
+          {
+            "method": "minhash",
+            "similarity": 0.5625
+          }
+        ],
+        "eb_010_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7071
+          }
+        ],
+        "eb_011_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7009
+          }
+        ],
+        "eb_012_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.675
+          }
+        ],
+        "eb_013_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6667
+          }
+        ],
+        "eb_014_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7134
+          }
+        ],
+        "eb_015_syn": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6933
+          }
+        ],
+        "eb_001_num": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.75
+          }
+        ],
+        "eb_005_num": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.8485
+          }
+        ],
+        "eb_011_num": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6981
+          }
+        ],
+        "eb_002_reph": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6727
+          }
+        ],
+        "eb_004_reph": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7073
+          }
+        ],
+        "eb_005_reph": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.8507
+          }
+        ],
+        "eb_013_reph": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6716
+          },
+          {
+            "method": "minhash",
+            "similarity": 0.5
+          }
+        ],
+        "eb_014_reph": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.717
+          }
+        ]
+      },
+      "scenario": "增强评测集 vs 训练集"
+    },
+    {
+      "total_eval": 15,
+      "contaminated": 15,
+      "clean": 0,
+      "contamination_rate": 100.0,
+      "by_method": {
+        "exact_match": 0,
+        "ngram_13": 15,
+        "minhash": 4
+      },
+      "contaminated_ids": [
+        "eb_014",
+        "eb_009",
+        "eb_007",
+        "eb_005",
+        "eb_012",
+        "eb_008",
+        "eb_010",
+        "eb_001",
+        "eb_006",
+        "eb_002",
+        "eb_011",
+        "eb_015",
+        "eb_004",
+        "eb_013",
+        "eb_003"
+      ],
+      "details": {
+        "eb_001": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 1.0
+          },
+          {
+            "method": "minhash",
+            "similarity": 0.7344
+          }
+        ],
+        "eb_002": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 1.0
+          },
+          {
+            "method": "minhash",
+            "similarity": 0.7812
+          }
+        ],
+        "eb_003": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7042
+          }
+        ],
+        "eb_004": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6975
+          }
+        ],
+        "eb_005": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.8413
+          }
+        ],
+        "eb_006": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6535
+          }
+        ],
+        "eb_007": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6429
+          }
+        ],
+        "eb_008": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7445
+          }
+        ],
+        "eb_009": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6863
+          },
+          {
+            "method": "minhash",
+            "similarity": 0.5469
+          }
+        ],
+        "eb_010": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7029
+          }
+        ],
+        "eb_011": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 1.0
+          },
+          {
+            "method": "minhash",
+            "similarity": 0.8906
+          }
+        ],
+        "eb_012": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6667
+          }
+        ],
+        "eb_013": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6562
+          }
+        ],
+        "eb_014": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.7097
+          }
+        ],
+        "eb_015": [
+          {
+            "method": "13gram_overlap",
+            "similarity": 0.6892
+          }
+        ]
+      },
+      "scenario": "注入污染后检测"
+    }
+  ]
+}

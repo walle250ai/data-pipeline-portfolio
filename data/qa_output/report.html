@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>数据质量报告</title>
+<style>
+  body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; padding: 24px; color: #333; }
+  h1 { color: #2c3e50; } h2 { color: #34495e; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 16px 0; }
+  .stat-card { background: #f8f9fa; border-radius: 8px; padding: 16px; text-align: center; }
+  .stat-card .num { font-size: 2em; font-weight: bold; color: #3498db; }
+  .stat-card .label { color: #777; font-size: 0.85em; }
+  table { border-collapse: collapse; width: 100%; }
+  th { background: #2c3e50; color: white; padding: 10px; text-align: left; }
+  td { padding: 8px 10px; border-bottom: 1px solid #eee; }
+</style></head><body>
+<h1>数据质量报告</h1>
+<p>生成时间: 2026-04-17T18:57:27.304425 | 输入: data/raw/carla_annotated.jsonl</p>
+
+<h2>流程概览</h2>
+<div class="stat-grid">
+  <div class="stat-card"><div class="num">8</div><div class="label">原始记录</div></div>
+  <div class="stat-card"><div class="num">1</div><div class="label">校验失败</div></div>
+  <div class="stat-card"><div class="num">1</div><div class="label">去重移除</div></div>
+  <div class="stat-card"><div class="num">6</div><div class="label">最终有效</div></div>
+</div>
+
+<h2>PII 扫描</h2>
+<p>含PII记录: <strong>2</strong> / 6, 共 3 项发现</p>
+
+<h2>内容安全</h2>
+<p>✓ SAFE: 6 &nbsp; △ LOW: 0 &nbsp; ✗ HIGH: 0</p>
+
+<h2>记录明细</h2>
+<table><tr><th>ID</th><th>标签</th><th>Note</th><th>PII</th><th>安全等级</th></tr>
+<tr style="background:#d4edda">
+            <td>1</td>
+            <td>road</td>
+            <td>highway_scene</td>
+            <td>✓</td>
+            <td>safe</td>
+        </tr><tr style="background:#d4edda">
+            <td>2</td>
+            <td>road</td>
+            <td>bridge_road_scene</td>
+            <td>⚠ 1</td>
+            <td>safe</td>
+        </tr><tr style="background:#d4edda">
+            <td>3</td>
+            <td>building</td>
+            <td>outdoor_open_area</td>
+            <td>⚠ 2</td>
+            <td>safe</td>
+        </tr><tr style="background:#d4edda">
+            <td>4</td>
+            <td>building</td>
+            <td>urban_scene</td>
+            <td>✓</td>
+            <td>safe</td>
+        </tr><tr style="background:#d4edda">
+            <td>5</td>
+            <td>pedestrian</td>
+            <td>object_detection_practice</td>
+            <td>✓</td>
+            <td>safe</td>
+        </tr><tr style="background:#d4edda">
+            <td>8</td>
+            <td>road</td>
+            <td>missing_image</td>
+            <td>✓</td>
+            <td>safe</td>
+        </tr>
+</table>
+</body></html>

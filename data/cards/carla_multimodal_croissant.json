@@ -1,0 +1,47 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/"
+  },
+  "@type": "cr:Dataset",
+  "name": "CARLA-MultiModal-Driving",
+  "description": "基于 CARLA 仿真环境生成的自动驾驶场景数据集，包含 8 种城市场景、6 种天气条件、6 种障碍物类型的组合，每条记录含场景图像（224×224）和自然语言描述。",
+  "license": "mit",
+  "inLanguage": "zh",
+  "dateCreated": "2026-04-18",
+  "cr:recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "name": "train",
+      "description": "CARLA 自动驾驶多模态场景数据集 训练集",
+      "cr:field": [
+        {
+          "@type": "cr:Field",
+          "name": "id",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "name": "text",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "name": "label",
+          "dataType": "sc:Text"
+        }
+      ]
+    }
+  ],
+  "cr:statistics": {
+    "totalExamples": 1000,
+    "features": [
+      "count",
+      "scenes",
+      "weathers",
+      "difficulties",
+      "image_size",
+      "avg_desc_len"
+    ]
+  }
+}
